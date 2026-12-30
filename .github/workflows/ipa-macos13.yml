@@ -1,0 +1,25 @@
+name: Build IPA 13
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build13:
+    runs-on: macos-13
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: 环境
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+      - name: 编译
+        run: |
+          chmod +x build.sh
+          ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DianpuRadar-ipa-13
+          path: "*.ipa"
+          if-no-files-found: error
+          retention-days: 30
