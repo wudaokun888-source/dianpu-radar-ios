@@ -37,6 +37,16 @@ cp Resources/Info.plist "$APP/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NO" "$APP/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :MinimumOSVersion $MIN_IOS" "$APP/Info.plist"
 
+SDK_VER="$(xcrun --sdk iphoneos --show-sdk-version)"
+# iOS 安装必需的平台标识（缺了会「无法安装」）
+/usr/libexec/PlistBuddy -c "Add :CFBundleSupportedPlatforms array" "$APP/Info.plist" 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Add :CFBundleSupportedPlatforms:0 string iPhoneOS" "$APP/Info.plist" 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Add :DTPlatformName string iphoneos" "$APP/Info.plist" 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Add :DTPlatformVersion string $SDK_VER" "$APP/Info.plist" 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Add :DTSDKName string iphoneos$SDK_VER" "$APP/Info.plist" 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Set :DTPlatformVersion $SDK_VER" "$APP/Info.plist" 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Set :DTSDKName iphoneos$SDK_VER" "$APP/Info.plist" 2>/dev/null || true
+
 cp Assets/Icon-120.png "$APP/Icon-120.png"
 cp Assets/Icon-180.png "$APP/Icon-180.png"
 cp Assets/Icon-1024.png "$PAYLOAD/iTunesArtwork"
